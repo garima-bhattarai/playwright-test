@@ -1,5 +1,6 @@
 // utils/PageFactory.js
 import { LoginPage } from '../pages/LoginPage.js';
+import { DashboardPage } from "../pages/DashboardPage.js";
 
 export class PageFactory {
   constructor(page) {
@@ -8,7 +9,6 @@ export class PageFactory {
 	this.cachedPages = {};
   }
 
-  // Authentication pages
   getLoginPage() {
 	if (!this.cachedPages.loginPage) {
 	  this.cachedPages.loginPage = new LoginPage(this.page);
@@ -23,10 +23,7 @@ export class PageFactory {
 	return this.cachedPages.dashboardPage;
   }
 
-
   clearCache() {
 	this.cachedPages = {};
   }
 }
-
-

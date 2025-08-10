@@ -1,14 +1,12 @@
-// pages/LoginPage.js
-import {BasePage} from './BasePage.js';
-import {expect} from '@playwright/test';
+import { BasePage } from './BasePage.js';
 
 export class DashboardPage extends BasePage {
   constructor(page) {
-	super(page);  // Call parent constructor
+	super(page);
 
-//locators
+	//locators
 	this.headingText = page.getByText('Swag Labs');
-
+	this.inventoryContainer = page.locator('.inventory_container');
   }
 
   async navigateToDashboardPage() {
@@ -16,8 +14,10 @@ export class DashboardPage extends BasePage {
   }
 
   async validateItIsDashboardPage() {
-	return this.verifyElementVisible(this.headingText);
+	await this.verifyElementVisible(this.headingText);
   }
 
-
+  async isOnDashboard() {
+	return await this.inventoryContainer.isVisible();
+  }
 }

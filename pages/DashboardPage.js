@@ -16,5 +16,4 @@ export class DashboardPage extends BasePage {
 	await this.verifyElementVisible(this.headingText);
   }
 
-
 }

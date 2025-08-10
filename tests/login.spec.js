@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { } from "../utils/PageFactory";
+import {PageFactory } from "../utils/PageFactory";
 
 test('login test', async ({ page }) => {
   const pageFactory = new PageFactory(page);
@@ -11,6 +11,8 @@ test('login test', async ({ page }) => {
   await loginPage.login();
 
   const dashboardPage = pageFactory.getDashboardPage();
+  await dashboardPage.validateItIsDashboardPage();
+
 
 
 });

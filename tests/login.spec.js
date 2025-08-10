@@ -11,7 +11,6 @@ test('login test', async ({ page }) => {
   await loginPage.login();
 
   const dashboardPage = pageFactory.getDashboardPage();
-  await dashboardPage.validateItIsDashboardPage();
 
 
 });

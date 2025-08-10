@@ -6,7 +6,6 @@ export class DashboardPage extends BasePage {
 
 	//locators
 	this.headingText = page.getByText('Swag Labs');
-	this.inventoryContainer = page.locator('.inventory_container');
   }
 
   async navigateToDashboardPage() {
@@ -17,7 +16,5 @@ export class DashboardPage extends BasePage {
 	await this.verifyElementVisible(this.headingText);
   }
 
-  async isOnDashboard() {
-	return await this.inventoryContainer.isVisible();
-  }
+
 }
